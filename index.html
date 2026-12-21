@@ -63,6 +63,7 @@
     <symbol id="i-edit-text" viewBox="0 0 24 24"><path d="M5 6V4h10v2M10 4v12M7 16h6"/><path d="m15 14 5 5-2 2-5-5v-2h2z"/></symbol>
     <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 4h2M10 7h2M10 10h2M10 13h2M10 16h2v4h-2z"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
     <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol>
@@ -748,6 +749,7 @@
       <div class="segmented convert-tabs" role="tablist" aria-label="Conversion type">
         <button class="segment active" type="button" role="tab" aria-selected="true" data-convert-tab="imagePdf">Image → PDF</button>
         <button class="segment" type="button" role="tab" aria-selected="false" data-convert-tab="pdfImage">PDF → Image</button>
+        <button class="segment" type="button" role="tab" aria-selected="false" data-convert-tab="trueText">True Text</button>
       </div>
 
       <section class="convert-pane" id="imageToPdfPane">
@@ -824,6 +826,76 @@
               <svg class="icon" aria-hidden="true"><use href="#i-zip"></use></svg>
               <span>Export images</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="convert-pane hidden" id="trueTextPane">
+        <div class="true-text-layout">
+          <div class="true-text-input">
+            <div class="convert-drop true-text-drop" id="trueTextDropZone">
+              <span class="convert-drop-icon"><svg class="icon"><use href="#i-type"></use></svg></span>
+              <strong>Drop a PDF or image</strong>
+              <span>English text · PDF, PNG, JPG, WEBP, GIF or BMP</span>
+              <button class="btn" id="chooseTrueTextBtn" type="button">Choose file</button>
+              <input id="trueTextInput" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+            </div>
+
+            <div class="true-text-file" id="trueTextFileInfo" hidden>
+              <span class="file-meta-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+              <span class="convert-file-copy">
+                <strong id="trueTextFileName"></strong>
+                <small id="trueTextFileMeta"></small>
+              </span>
+              <button class="icon-btn tiny" id="clearTrueTextBtn" type="button" title="Remove file" aria-label="Remove file">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              </button>
+            </div>
+
+            <div class="convert-options">
+              <label class="field">
+                <span>Source handling</span>
+                <select id="trueTextMode">
+                  <option value="auto">Auto · text layer first</option>
+                  <option value="ocr">OCR everything</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Accuracy</span>
+                <select id="trueTextQuality">
+                  <option value="balanced">Balanced</option>
+                  <option value="best">Best accuracy</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="convert-actions">
+              <span class="convert-hint" id="trueTextStatus">Add a PDF or image to begin.</span>
+              <button class="btn btn-primary" id="extractTrueTextBtn" type="button" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                <span>Extract text</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="true-text-output">
+            <div class="true-text-output-head">
+              <span>Detected text</span>
+              <div class="true-text-output-tools">
+                <span id="trueTextChars">0 characters</span>
+                <button class="icon-btn tiny" id="copyTrueTextBtn" type="button" title="Copy text" aria-label="Copy text" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+            </div>
+            <textarea id="trueTextOutput" readonly spellcheck="false" placeholder="Detected text will appear here…"></textarea>
+            <div class="true-text-output-foot">
+              <span id="trueTextProgress">Ready.</span>
+              <button class="btn" id="saveTrueTextBtn" type="button" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>
+                <span>Save .txt</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -955,6 +1027,7 @@
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/fontkit.umd.min.js"></script>
   <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/tesseract/tesseract.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

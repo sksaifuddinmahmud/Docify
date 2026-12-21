@@ -1,4 +1,4 @@
-const CACHE_NAME = "docify-v1";
+const CACHE_NAME = "docify-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const APP_SHELL = [
   "./vendor/pdf-lib.min.js",
   "./vendor/fontkit.umd.min.js",
   "./vendor/jszip.min.js",
+  "./vendor/tesseract/tesseract.min.js",
 ];
 
 self.addEventListener("install", (event) => {

@@ -153,23 +153,17 @@
     pdfImageStatus: $("pdfImageStatus"),
     exportImagesBtn: $("exportImagesBtn"),
     exportCurrentImageBtn: $("exportCurrentImageBtn"),
-    trueTextPane: $("trueTextPane"),
-    trueTextDropZone: $("trueTextDropZone"),
-    trueTextInput: $("trueTextInput"),
-    chooseTrueTextBtn: $("chooseTrueTextBtn"),
-    trueTextFileInfo: $("trueTextFileInfo"),
-    trueTextFileName: $("trueTextFileName"),
-    trueTextFileMeta: $("trueTextFileMeta"),
-    clearTrueTextBtn: $("clearTrueTextBtn"),
-    trueTextMode: $("trueTextMode"),
-    trueTextQuality: $("trueTextQuality"),
-    trueTextStatus: $("trueTextStatus"),
-    extractTrueTextBtn: $("extractTrueTextBtn"),
-    trueTextChars: $("trueTextChars"),
-    copyTrueTextBtn: $("copyTrueTextBtn"),
-    trueTextOutput: $("trueTextOutput"),
-    trueTextProgress: $("trueTextProgress"),
-    saveTrueTextBtn: $("saveTrueTextBtn"),
+    analyzeTextBtn: $("analyzeTextBtn"),
+    analyzeTextInput: $("analyzeTextInput"),
+    analyzePanel: $("analyzePanel"),
+    analyzeFileName: $("analyzeFileName"),
+    analyzeStatus: $("analyzeStatus"),
+    analyzeChars: $("analyzeChars"),
+    analyzeOutput: $("analyzeOutput"),
+    analyzeCopyBtn: $("analyzeCopyBtn"),
+    analyzeSaveBtn: $("analyzeSaveBtn"),
+    analyzeAnotherBtn: $("analyzeAnotherBtn"),
+    analyzeCloseBtn: $("analyzeCloseBtn"),
     settingsDialog: $("settingsDialog"),
     themeCards: $("themeCards"),
     accentSwatches: $("accentSwatches"),
@@ -260,8 +254,8 @@
   let imageIdCounter = 0;
   let convertBusy = false;
   let deferredInstallPrompt = null;
-  let trueTextFile = null;
-  let trueTextBusy = false;
+  let analyzeFile = null;
+  let analyzeBusy = false;
   let ocrWorkerPromise = null;
   let installedFontData = [];
   let localFontsLoaded = false;
@@ -3435,10 +3429,7 @@
     });
     dom.imageToPdfPane.classList.toggle("hidden", tab !== "imagePdf");
     dom.pdfToImagePane.classList.toggle("hidden", tab !== "pdfImage");
-    dom.trueTextPane.classList.toggle("hidden", tab !== "trueText");
-    dom.convertDialog.classList.toggle("true-text-active", tab === "trueText");
     updateConvertUi();
-    if (tab === "trueText") updateTrueTextUi();
   }
 
   function openConvertDialog(tab = "imagePdf") {
@@ -3769,52 +3760,33 @@
   }
 
   /* ------------------------------------------------------------
-     True Text · PDF/image text extraction
+     Analyze Text · PDF/image text extraction
      ------------------------------------------------------------ */
 
-  function updateTrueTextUi() {
-    const hasFile = Boolean(trueTextFile);
-    const hasOutput = Boolean(dom.trueTextOutput.value.trim());
-    dom.trueTextFileInfo.hidden = !hasFile;
-    dom.extractTrueTextBtn.disabled = !hasFile || trueTextBusy;
-    dom.clearTrueTextBtn.disabled = trueTextBusy;
-    dom.copyTrueTextBtn.disabled = !hasOutput || trueTextBusy;
-    dom.saveTrueTextBtn.disabled = !hasOutput || trueTextBusy;
-    dom.trueTextChars.textContent = `${dom.trueTextOutput.value.length.toLocaleString()} character${
-      dom.trueTextOutput.value.length === 1 ? "" : "s"
-    }`;
-    if (!trueTextBusy) {
-      dom.trueTextStatus.textContent = hasOutput
-        ? "Text ready to copy."
-        : hasFile
-          ? `${trueTextFile.name} ready.`
-          : "Add a PDF or image to begin.";
-    }
+  function updateAnalyzeUi() {
+    const output = dom.analyzeOutput.value;
+    dom.analyzeChars.textContent = `${output.length.toLocaleString()} character${output.length === 1 ? "" : "s"}`;
+    dom.analyzeCopyBtn.disabled = !output.trim() || analyzeBusy;
+    dom.analyzeSaveBtn.disabled = !output.trim() || analyzeBusy;
+    dom.analyzeAnotherBtn.disabled = analyzeBusy;
+    dom.analyzeCloseBtn.disabled = analyzeBusy;
   }
 
-  function setTrueTextFile(file) {
-    if (!file) return;
-    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-    const isImage = file.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name);
-    if (!isPdf && !isImage) {
-      toast("Choose a PDF or image file.", "warning");
-      return;
-    }
-    trueTextFile = file;
-    dom.trueTextFileName.textContent = file.name;
-    dom.trueTextFileMeta.textContent = `${isPdf ? "PDF" : "Image"} · ${formatBytes(file.size)}`;
-    dom.trueTextOutput.value = "";
-    dom.trueTextProgress.textContent = "Ready.";
-    updateTrueTextUi();
+  function openAnalyzePanel(file) {
+    analyzeFile = file;
+    dom.analyzeFileName.textContent = file.name;
+    dom.analyzeOutput.value = "";
+    dom.analyzeStatus.textContent = "Analyzing…";
+    dom.analyzePanel.classList.add("open");
+    dom.analyzePanel.setAttribute("aria-hidden", "false");
+    updateAnalyzeUi();
+    void analyzeTextDocument(file);
   }
 
-  function clearTrueTextFile() {
-    if (trueTextBusy) return;
-    trueTextFile = null;
-    dom.trueTextInput.value = "";
-    dom.trueTextOutput.value = "";
-    dom.trueTextProgress.textContent = "Ready.";
-    updateTrueTextUi();
+  function closeAnalyzePanel() {
+    if (analyzeBusy) return;
+    dom.analyzePanel.classList.remove("open");
+    dom.analyzePanel.setAttribute("aria-hidden", "true");
   }
 
   async function getOcrWorker() {
@@ -3830,7 +3802,7 @@
             if (message?.status) {
               const percent =
                 typeof message.progress === "number" ? ` · ${Math.round(message.progress * 100)}%` : "";
-              dom.trueTextProgress.textContent = `${message.status}${percent}`;
+              dom.analyzeStatus.textContent = `${message.status}${percent}`;
             }
           },
         })
@@ -3937,23 +3909,19 @@
     }
   }
 
-  function appendTrueText(section) {
-    const current = dom.trueTextOutput.value;
-    dom.trueTextOutput.value = current ? `${current}\n\n${section}` : section;
-    dom.trueTextOutput.scrollTop = dom.trueTextOutput.scrollHeight;
-    updateTrueTextUi();
+  function appendAnalyzedText(section) {
+    const current = dom.analyzeOutput.value;
+    dom.analyzeOutput.value = current ? `${current}\n\n${section}` : section;
+    dom.analyzeOutput.scrollTop = dom.analyzeOutput.scrollHeight;
+    updateAnalyzeUi();
   }
 
-  async function extractTrueText() {
-    if (!trueTextFile || trueTextBusy) return;
-    const file = trueTextFile;
-    const quality = dom.trueTextQuality.value;
-    const mode = dom.trueTextMode.value;
-    trueTextBusy = true;
-    dom.trueTextOutput.value = "";
-    dom.trueTextStatus.textContent = "Preparing…";
-    dom.trueTextProgress.textContent = "Preparing…";
-    updateTrueTextUi();
+  async function analyzeTextDocument(file) {
+    if (analyzeBusy) return;
+    analyzeBusy = true;
+    dom.analyzeOutput.value = "";
+    dom.analyzeStatus.textContent = "Analyzing…";
+    updateAnalyzeUi();
 
     try {
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
@@ -3962,68 +3930,62 @@
         const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buffer.slice(0)) }).promise;
         try {
           for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-            dom.trueTextStatus.textContent = `Reading page ${pageNumber} of ${pdf.numPages}…`;
-            dom.trueTextProgress.textContent = `Page ${pageNumber} of ${pdf.numPages}`;
+            dom.analyzeStatus.textContent = `Reading page ${pageNumber} of ${pdf.numPages}…`;
             const page = await pdf.getPage(pageNumber);
-            let pageText = "";
-            if (mode !== "ocr") {
-              const content = await page.getTextContent();
-              pageText = textContentToPlainText(content);
-            }
+            const content = await page.getTextContent();
+            let pageText = textContentToPlainText(content);
 
-            if (pageText.replace(/\s/g, "").length < 8 || mode === "ocr") {
-              dom.trueTextStatus.textContent = `Recognizing page ${pageNumber} of ${pdf.numPages}…`;
-              const canvas = await renderPdfPageForOcr(page, quality);
+            if (pageText.replace(/\s/g, "").length < 8) {
+              dom.analyzeStatus.textContent = `Recognizing page ${pageNumber} of ${pdf.numPages}…`;
+              const canvas = await renderPdfPageForOcr(page, "best");
               pageText = await recognizeCanvas(canvas);
               canvas.width = 0;
               canvas.height = 0;
             }
 
-            appendTrueText(`--- Page ${pageNumber} ---\n${pageText || "[No English text detected]"}`);
+            appendAnalyzedText(`--- Page ${pageNumber} ---\n${pageText || "[No English text detected]"}`);
           }
         } finally {
           await pdf.destroy();
         }
       } else {
-        dom.trueTextStatus.textContent = "Recognizing image…";
+        dom.analyzeStatus.textContent = "Recognizing image…";
         const canvas = await imageFileToOcrCanvas(file);
         const text = await recognizeCanvas(canvas);
         canvas.width = 0;
         canvas.height = 0;
-        appendTrueText(text || "[No English text detected]");
+        appendAnalyzedText(text || "[No English text detected]");
       }
 
-      dom.trueTextProgress.textContent = `Done · ${dom.trueTextOutput.value.length.toLocaleString()} characters`;
-      dom.trueTextStatus.textContent = "Text ready to copy.";
+      dom.analyzeStatus.textContent = "Text ready to copy.";
     } catch (error) {
       console.error(error);
-      dom.trueTextProgress.textContent = "Extraction failed.";
-      dom.trueTextStatus.textContent = error?.message || "Could not extract text.";
-      toast(error?.message || "Could not extract text.", "error", 5000);
+      dom.analyzeStatus.textContent = error?.message || "Could not analyze that file.";
+      toast(error?.message || "Could not analyze that file.", "error", 5000);
     } finally {
-      trueTextBusy = false;
-      updateTrueTextUi();
+      analyzeBusy = false;
+      updateAnalyzeUi();
     }
   }
 
-  async function copyTrueText() {
-    const text = dom.trueTextOutput.value;
+  async function copyAnalyzedText() {
+    const text = dom.analyzeOutput.value;
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      toast("Detected text copied.", "success", 1800);
+      toast("Analyzed text copied.", "success", 1800);
     } catch {
-      dom.trueTextOutput.focus();
-      dom.trueTextOutput.select();
+      dom.analyzeOutput.focus();
+      dom.analyzeOutput.select();
       document.execCommand("copy");
-      toast("Detected text copied.", "success", 1800);
+      toast("Analyzed text copied.", "success", 1800);
     }
   }
 
-  function saveTrueText() {
-    const text = dom.trueTextOutput.value;
-    if (!text || !trueTextFile) return;
-    const name = trueTextFile.name.replace(/\.[^.]+$/, "") || "docify-text";
+  function saveAnalyzedText() {
+    const text = dom.analyzeOutput.value;
+    if (!text || !analyzeFile) return;
+    const name = analyzeFile.name.replace(/\.[^.]+$/, "") || "docify-text";
     downloadBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), `${name} — text.txt`);
   }
 
@@ -4295,32 +4257,16 @@
       control.addEventListener("change", updatePdfImageMeta);
     });
 
-    dom.chooseTrueTextBtn.addEventListener("click", () => dom.trueTextInput.click());
-    dom.trueTextInput.addEventListener("change", () => {
-      setTrueTextFile(dom.trueTextInput.files?.[0]);
-      dom.trueTextInput.value = "";
+    dom.analyzeTextBtn.addEventListener("click", () => dom.analyzeTextInput.click());
+    dom.analyzeAnotherBtn.addEventListener("click", () => dom.analyzeTextInput.click());
+    dom.analyzeTextInput.addEventListener("change", () => {
+      const file = dom.analyzeTextInput.files?.[0];
+      dom.analyzeTextInput.value = "";
+      if (file) openAnalyzePanel(file);
     });
-    dom.clearTrueTextBtn.addEventListener("click", clearTrueTextFile);
-    dom.extractTrueTextBtn.addEventListener("click", () => void extractTrueText());
-    dom.copyTrueTextBtn.addEventListener("click", () => void copyTrueText());
-    dom.saveTrueTextBtn.addEventListener("click", saveTrueText);
-    ["dragenter", "dragover"].forEach((eventName) => {
-      dom.trueTextDropZone.addEventListener(eventName, (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        dom.trueTextDropZone.classList.add("over");
-      });
-    });
-    ["dragleave", "drop"].forEach((eventName) => {
-      dom.trueTextDropZone.addEventListener(eventName, (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        dom.trueTextDropZone.classList.remove("over");
-      });
-    });
-    dom.trueTextDropZone.addEventListener("drop", (event) => {
-      setTrueTextFile(event.dataTransfer?.files?.[0]);
-    });
+    dom.analyzeCopyBtn.addEventListener("click", () => void copyAnalyzedText());
+    dom.analyzeSaveBtn.addEventListener("click", saveAnalyzedText);
+    dom.analyzeCloseBtn.addEventListener("click", closeAnalyzePanel);
 
     [dom.textDialog, dom.editTextDialog, dom.fontDialog, dom.convertDialog, dom.settingsDialog, dom.confirmDialog].forEach((dialog) => {
       dialog.addEventListener("click", (event) => {
@@ -4461,7 +4407,7 @@
     updateControls();
     updateDocumentChrome();
     updateToolOptions();
-    updateTrueTextUi();
+    updateAnalyzeUi();
     switchSidebarTab("thumbs");
     rebuildThumbnails();
     void loadOutline();

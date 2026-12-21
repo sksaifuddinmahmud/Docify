@@ -186,6 +186,10 @@
               <svg class="icon" aria-hidden="true"><use href="#i-images"></use></svg>
               <span>Convert</span>
             </button>
+            <button class="btn" id="analyzeTextBtn" type="button" title="Extract text from a PDF or image">
+              <svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg>
+              <span>Analyze Text</span>
+            </button>
             <button class="btn" id="editModeBtn" type="button" title="Open PDF editing tools" disabled>
               <svg class="icon" aria-hidden="true"><use href="#i-edit-text"></use></svg>
               <span>Edit PDF</span>
@@ -399,10 +403,45 @@
           <span id="renderStatus">Local workspace</span>
         </footer>
       </main>
+
+      <aside class="analyze-panel glass" id="analyzePanel" aria-label="Analyzed text" aria-hidden="true">
+        <header class="analyze-head">
+          <div class="analyze-title">
+            <span class="eyebrow">Text analysis</span>
+            <strong id="analyzeFileName">No file analyzed</strong>
+          </div>
+          <button class="icon-btn subtle" id="analyzeCloseBtn" type="button" title="Close panel" aria-label="Close text analysis panel">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="analyze-meta">
+          <span id="analyzeStatus">Choose a PDF or image.</span>
+          <span id="analyzeChars">0 characters</span>
+        </div>
+
+        <textarea id="analyzeOutput" readonly spellcheck="false" placeholder="Copyable text will appear here…"></textarea>
+
+        <footer class="analyze-actions">
+          <button class="btn" id="analyzeCopyBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+            <span>Copy</span>
+          </button>
+          <button class="btn" id="analyzeSaveBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>
+            <span>Save .txt</span>
+          </button>
+          <button class="btn btn-primary" id="analyzeAnotherBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span>Analyze another</span>
+          </button>
+        </footer>
+      </aside>
     </div>
   </div>
 
   <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+  <input id="analyzeTextInput" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
 
   <div class="drop-overlay" id="dropOverlay" hidden>
     <div class="drop-overlay-card">
@@ -749,7 +788,6 @@
       <div class="segmented convert-tabs" role="tablist" aria-label="Conversion type">
         <button class="segment active" type="button" role="tab" aria-selected="true" data-convert-tab="imagePdf">Image → PDF</button>
         <button class="segment" type="button" role="tab" aria-selected="false" data-convert-tab="pdfImage">PDF → Image</button>
-        <button class="segment" type="button" role="tab" aria-selected="false" data-convert-tab="trueText">True Text</button>
       </div>
 
       <section class="convert-pane" id="imageToPdfPane">
@@ -830,75 +868,6 @@
         </div>
       </section>
 
-      <section class="convert-pane hidden" id="trueTextPane">
-        <div class="true-text-layout">
-          <div class="true-text-input">
-            <div class="convert-drop true-text-drop" id="trueTextDropZone">
-              <span class="convert-drop-icon"><svg class="icon"><use href="#i-type"></use></svg></span>
-              <strong>Drop a PDF or image</strong>
-              <span>English text · PDF, PNG, JPG, WEBP, GIF or BMP</span>
-              <button class="btn" id="chooseTrueTextBtn" type="button">Choose file</button>
-              <input id="trueTextInput" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
-            </div>
-
-            <div class="true-text-file" id="trueTextFileInfo" hidden>
-              <span class="file-meta-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
-              <span class="convert-file-copy">
-                <strong id="trueTextFileName"></strong>
-                <small id="trueTextFileMeta"></small>
-              </span>
-              <button class="icon-btn tiny" id="clearTrueTextBtn" type="button" title="Remove file" aria-label="Remove file">
-                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-              </button>
-            </div>
-
-            <div class="convert-options">
-              <label class="field">
-                <span>Source handling</span>
-                <select id="trueTextMode">
-                  <option value="auto">Auto · text layer first</option>
-                  <option value="ocr">OCR everything</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>Accuracy</span>
-                <select id="trueTextQuality">
-                  <option value="balanced">Balanced</option>
-                  <option value="best">Best accuracy</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="convert-actions">
-              <span class="convert-hint" id="trueTextStatus">Add a PDF or image to begin.</span>
-              <button class="btn btn-primary" id="extractTrueTextBtn" type="button" disabled>
-                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
-                <span>Extract text</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="true-text-output">
-            <div class="true-text-output-head">
-              <span>Detected text</span>
-              <div class="true-text-output-tools">
-                <span id="trueTextChars">0 characters</span>
-                <button class="icon-btn tiny" id="copyTrueTextBtn" type="button" title="Copy text" aria-label="Copy text" disabled>
-                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-                </button>
-              </div>
-            </div>
-            <textarea id="trueTextOutput" readonly spellcheck="false" placeholder="Detected text will appear here…"></textarea>
-            <div class="true-text-output-foot">
-              <span id="trueTextProgress">Ready.</span>
-              <button class="btn" id="saveTrueTextBtn" type="button" disabled>
-                <svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>
-                <span>Save .txt</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </dialog>
 

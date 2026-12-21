@@ -59,7 +59,7 @@ The installer is written to `installer-output\Docify-Setup.exe`.
 - Erase annotations.
 - **Image → PDF**: add PNG, JPG, WEBP or GIF images and turn them into a PDF.
 - **PDF → Image**: export pages as PNG or JPEG, with page ranges, resolution options and automatic ZIP packaging.
-- **True Text**: extract English text from PDFs and images. Digital PDFs use their text layer first; scanned pages and images use the bundled Tesseract OCR engine with the best English model. Results appear in a copyable panel and can be saved as `.txt`.
+- **Analyze Text**: choose a PDF, JPG, JPEG or PNG from the toolbar. Digital PDFs use their text layer first; scanned pages and images use the bundled Tesseract OCR engine with the best English model. A sliding side panel shows all detected text with copy and `.txt` save actions.
 - Insert blank pages, delete pages, rotate pages and drag thumbnails to reorder them.
 - Undo and redo edits.
 - Export a flattened, annotated copy of the PDF, or print it.

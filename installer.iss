@@ -1,7 +1,7 @@
 #define MyAppName "Docify"
 #define MyAppVersion "1.0"
-#define MyAppPublisher "sksaifuddinmahmud"
-#define MyAppURL "https://github.com/sksaifuddinmahmud/Docify"
+#define MyAppPublisher "hudaaman"
+#define MyAppURL "https://github.com/hudaaman/Docify"
 #define MyAppExeName "Docify.exe"
 
 [Setup]

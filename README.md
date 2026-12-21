@@ -4,7 +4,7 @@ Docify is a local-first PDF reader and editor with a macOS-inspired glass interf
 
 ## Install as a Windows app
 
-[**Download the latest `Docify-Setup.exe`**](https://github.com/sksaifuddinmahmud/Docify/releases/latest/download/Docify-Setup.exe) · [View the latest release](https://github.com/sksaifuddinmahmud/Docify/releases/latest)
+[**Download the latest `Docify-Setup.exe`**](https://github.com/hudaaman/Docify/releases/latest/download/Docify-Setup.exe) · [View the latest release](https://github.com/hudaaman/Docify/releases/latest)
 
 Run the downloaded setup file. Docify installs as a normal Windows application with its own WebView2 window, Start Menu entry, optional desktop shortcut, and uninstaller. It does not open as a browser tab.
 

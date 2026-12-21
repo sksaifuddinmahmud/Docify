@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-theme-style="" data-accent="blue" data-transparency="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    try {
+      if (!localStorage.getItem("docify-onboarded")) document.documentElement.dataset.firstRun = "true";
+    } catch (error) {
+      /* private browsing can block storage */
+    }
+  </script>
+  <meta name="description" content="Docify is a beautiful, local-first PDF reader, editor and converter with a glass interface.">
+  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+  <title>Docify — PDF Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3V7z"/><path d="M3 10h18l-2.2 8.2a2 2 0 0 1-1.9 1.5H5.1a2 2 0 0 1-1.9-1.5L1 8h2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></symbol>
+    <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h3l6-6"/><path d="m17 3 4 4-9 9-4-4 9-9z"/><path d="M2 22h9"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4-4 11-11 4 4L7 21z"/><path d="M22 21H7"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 17h10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 21H5a2 2 0 0 1-2-2V7"/><circle cx="12" cy="8" r="1.2"/><path d="m21 13-3.5-3.5L10 17"/></symbol>
+    <symbol id="i-edit-text" viewBox="0 0 24 24"><path d="M5 6V4h10v2M10 4v12M7 16h6"/><path d="m15 14 5 5-2 2-5-5v-2h2z"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 4h2M10 7h2M10 10h2M10 13h2M10 16h2v4h-2z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="orb orb-d"></span>
+  </div>
+
+  <div class="app-window" id="appWindow">
+    <header class="titlebar glass">
+      <div class="brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <defs>
+              <linearGradient id="logoGradient" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#72D4FF"/>
+                <stop offset=".48" stop-color="#5B8CFF"/>
+                <stop offset="1" stop-color="#9B6BFF"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="url(#logoGradient)"/>
+            <path d="M11 8.5h6.7l4.3 4.4v10.2a1.9 1.9 0 0 1-1.9 1.9H11a1.9 1.9 0 0 1-1.9-1.9V10.4A1.9 1.9 0 0 1 11 8.5Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.35"/>
+            <path d="M17.4 8.5v4.7h4.6" fill="none" stroke="#fff" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M13 17h6M13 20h4.2" stroke="#fff" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Docify</span>
+        <span class="brand-tag">PDF Studio</span>
+      </div>
+
+      <div class="doc-chip" id="docChip">
+        <svg class="icon icon-small" aria-hidden="true"><use href="#i-file"></use></svg>
+        <span id="docTitle">No document open</span>
+        <span class="doc-dirty-dot" id="docDirtyDot" hidden></span>
+      </div>
+
+      <div class="titlebar-actions">
+        <button class="icon-btn" id="installBtn" type="button" title="Install Docify" aria-label="Install Docify" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-install"></use></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle appearance" aria-label="Toggle appearance">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="Settings" aria-label="Settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+        </button>
+      </div>
+
+      <div class="window-controls" aria-label="Window controls">
+        <button class="window-control" id="windowMinimizeBtn" type="button" title="Minimize" aria-label="Minimize Docify">
+          <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+        </button>
+        <button class="window-control" id="windowMaximizeBtn" type="button" title="Maximize or restore" aria-label="Maximize or restore Docify">
+          <svg class="icon" aria-hidden="true"><use href="#i-square"></use></svg>
+        </button>
+        <button class="window-control close" id="windowCloseBtn" type="button" title="Close" aria-label="Close Docify">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar glass" id="sidebar" aria-label="Document navigation">
+        <div class="sidebar-head">
+          <div class="sidebar-heading">
+            <span class="eyebrow">Workspace</span>
+            <strong>Document</strong>
+          </div>
+          <button class="icon-btn subtle" id="sidebarCloseBtn" type="button" title="Hide sidebar" aria-label="Hide sidebar">
+            <svg class="icon" aria-hidden="true"><use href="#i-sidebar"></use></svg>
+          </button>
+        </div>
+
+        <div class="segmented sidebar-tabs" role="tablist" aria-label="Sidebar tabs">
+          <button class="segment active" type="button" role="tab" aria-selected="true" data-sidebar-tab="thumbs">Pages</button>
+          <button class="segment" type="button" role="tab" aria-selected="false" data-sidebar-tab="outline">Outline</button>
+        </div>
+
+        <div class="sidebar-scroll" id="sidebarScroll">
+          <div class="thumb-list" id="thumbnailsPane"></div>
+          <div class="outline-list hidden" id="outlinePane"></div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="file-meta">
+            <span class="file-meta-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+            </span>
+            <span class="file-meta-copy">
+              <strong id="fileMetaName">No PDF open</strong>
+              <span id="fileMetaDetail">Open a document to begin</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="document-panel glass" id="documentPanel">
+        <div class="top-toolbar">
+          <div class="toolbar-group">
+            <button class="icon-btn" id="sidebarOpenBtn" type="button" title="Show sidebar" aria-label="Show sidebar">
+              <svg class="icon" aria-hidden="true"><use href="#i-sidebar"></use></svg>
+            </button>
+            <button class="btn btn-primary" id="openBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg>
+              <span>Open PDF</span>
+            </button>
+            <button class="btn" id="saveBtn" type="button" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>
+              <span>Save</span>
+            </button>
+            <button class="icon-btn" id="printBtn" type="button" title="Print" aria-label="Print" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-print"></use></svg>
+            </button>
+            <button class="btn" id="convertBtn" type="button" title="Convert images and PDFs">
+              <svg class="icon" aria-hidden="true"><use href="#i-images"></use></svg>
+              <span>Convert</span>
+            </button>
+            <button class="btn" id="editModeBtn" type="button" title="Open PDF editing tools" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-edit-text"></use></svg>
+              <span>Edit PDF</span>
+            </button>
+          </div>
+
+          <div class="toolbar-sep"></div>
+
+          <div class="toolbar-group">
+            <button class="icon-btn" id="prevPageBtn" type="button" title="Previous page" aria-label="Previous page" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+            </button>
+            <div class="page-pill">
+              <input id="pageInput" type="number" min="1" value="1" aria-label="Current page" disabled>
+              <span class="page-slash">/</span>
+              <span id="pageCount">0</span>
+            </div>
+            <button class="icon-btn" id="nextPageBtn" type="button" title="Next page" aria-label="Next page" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+            </button>
+          </div>
+
+          <div class="toolbar-sep"></div>
+
+          <div class="toolbar-group">
+            <button class="icon-btn" id="zoomOutBtn" type="button" title="Zoom out" aria-label="Zoom out" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+            </button>
+            <span class="zoom-value" id="zoomValue">100%</span>
+            <button class="icon-btn" id="zoomInBtn" type="button" title="Zoom in" aria-label="Zoom in" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+            <button class="icon-btn" id="fitWidthBtn" type="button" title="Fit width" aria-label="Fit width" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-fit"></use></svg>
+            </button>
+          </div>
+
+          <div class="toolbar-spacer"></div>
+
+          <div class="toolbar-group">
+            <button class="icon-btn" id="searchToggleBtn" type="button" title="Search" aria-label="Search" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            </button>
+            <button class="icon-btn" id="rotatePageBtn" type="button" title="Rotate page" aria-label="Rotate page" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-panel hidden" id="searchPanel">
+          <div class="search-input-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="searchInput" type="search" placeholder="Search in document" aria-label="Search in document" autocomplete="off" spellcheck="false">
+            <button class="icon-btn tiny" id="searchCloseBtn" type="button" title="Close search" aria-label="Close search">
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div class="search-toolbar">
+            <span id="searchCount">Type to search</span>
+            <div class="search-nav">
+              <button class="icon-btn tiny" id="searchPrevBtn" type="button" title="Previous result" aria-label="Previous result" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+              </button>
+              <button class="icon-btn tiny" id="searchNextBtn" type="button" title="Next result" aria-label="Next result" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div class="edit-toolbar">
+          <div class="tool-group" id="toolGroup" aria-label="Annotation tools">
+            <button class="tool active" type="button" data-tool="select" title="Select text (V)">
+              <svg class="icon" aria-hidden="true"><use href="#i-cursor"></use></svg><span>Select</span>
+            </button>
+            <button class="tool" type="button" data-tool="editText" title="Edit PDF text (X)">
+              <svg class="icon" aria-hidden="true"><use href="#i-edit-text"></use></svg><span>Edit text</span>
+            </button>
+            <button class="tool" type="button" data-tool="highlight" title="Highlight (H)">
+              <svg class="icon" aria-hidden="true"><use href="#i-highlighter"></use></svg><span>Highlight</span>
+            </button>
+            <button class="tool" type="button" data-tool="pen" title="Draw (P)">
+              <svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg><span>Draw</span>
+            </button>
+            <button class="tool" type="button" data-tool="text" title="Add text (T)">
+              <svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg><span>Text</span>
+            </button>
+            <button class="tool" type="button" data-tool="shape" title="Rectangle (R)">
+              <svg class="icon" aria-hidden="true"><use href="#i-square"></use></svg><span>Shape</span>
+            </button>
+            <button class="tool" type="button" data-tool="contentFill" title="Content-aware fill (C)">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg><span>Content fill</span>
+            </button>
+            <button class="tool" type="button" data-tool="eraser" title="Eraser (E)">
+              <svg class="icon" aria-hidden="true"><use href="#i-eraser"></use></svg><span>Erase</span>
+            </button>
+          </div>
+
+          <div class="tool-options" id="toolOptions">
+            <div class="swatches" id="swatches" aria-label="Annotation color">
+              <button class="swatch active" type="button" data-color="#FFD60A" style="--swatch:#FFD60A" aria-label="Yellow"></button>
+              <button class="swatch" type="button" data-color="#FF453A" style="--swatch:#FF453A" aria-label="Red"></button>
+              <button class="swatch" type="button" data-color="#0A84FF" style="--swatch:#0A84FF" aria-label="Blue"></button>
+              <button class="swatch" type="button" data-color="#30D158" style="--swatch:#30D158" aria-label="Green"></button>
+              <button class="swatch" type="button" data-color="#FF375F" style="--swatch:#FF375F" aria-label="Pink"></button>
+              <button class="swatch" type="button" data-color="#BF5AF2" style="--swatch:#BF5AF2" aria-label="Purple"></button>
+              <button class="swatch" type="button" data-color="#FFFFFF" style="--swatch:#FFFFFF" aria-label="White"></button>
+              <button class="swatch" type="button" data-color="#000000" style="--swatch:#000000" aria-label="Black"></button>
+            </div>
+            <label class="custom-color" title="Pick any color">
+              <input id="customColorInput" type="color" value="#0A84FF" aria-label="Pick any color">
+              <span>Custom</span>
+            </label>
+            <label class="stroke-control" id="strokeControl">
+              <span>Size</span>
+              <input id="strokeRange" type="range" min="1" max="12" step="1" value="3">
+              <output id="strokeValue">3</output>
+            </label>
+            <div class="shape-options" id="shapeOptions" hidden>
+              <div class="shape-kinds" aria-label="Shape type">
+                <button class="shape-kind active" type="button" data-shape-kind="rect" title="Rectangle" aria-label="Rectangle">
+                  <svg class="icon"><use href="#i-square"></use></svg>
+                </button>
+                <button class="shape-kind" type="button" data-shape-kind="circle" title="Circle" aria-label="Circle">
+                  <svg class="icon"><use href="#i-circle"></use></svg>
+                </button>
+                <button class="shape-kind" type="button" data-shape-kind="triangle" title="Triangle" aria-label="Triangle">
+                  <svg class="icon"><use href="#i-triangle"></use></svg>
+                </button>
+                <button class="shape-kind" type="button" data-shape-kind="star" title="Star" aria-label="Star">
+                  <svg class="icon"><use href="#i-star"></use></svg>
+                </button>
+              </div>
+              <label class="fill-toggle" title="Fill the shape">
+                <input id="shapeFillToggle" type="checkbox">
+                <span>Fill</span>
+              </label>
+              <label class="fill-color" title="Fill color">
+                <input id="shapeFillColor" type="color" value="#0A84FF" aria-label="Fill color">
+              </label>
+              <label class="fill-opacity" id="fillOpacityControl">
+                <span>Fill</span>
+                <input id="shapeFillOpacity" type="range" min="0" max="100" step="1" value="30">
+                <output id="shapeFillOpacityValue">30%</output>
+              </label>
+            </div>
+          </div>
+
+          <div class="toolbar-spacer"></div>
+
+          <div class="toolbar-group">
+            <button class="icon-btn" id="undoBtn" type="button" title="Undo" aria-label="Undo" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>
+            </button>
+            <button class="icon-btn" id="redoBtn" type="button" title="Redo" aria-label="Redo" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-redo"></use></svg>
+            </button>
+            <div class="toolbar-sep"></div>
+            <button class="icon-btn" id="addPageBtn" type="button" title="Insert blank page" aria-label="Insert blank page" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-file-plus"></use></svg>
+            </button>
+            <button class="icon-btn" id="deletePageBtn" type="button" title="Delete page" aria-label="Delete page" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <section class="viewer" id="viewer" tabindex="0" aria-label="PDF viewer">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-card">
+              <div class="empty-art" aria-hidden="true">
+                <span class="empty-page page-back"></span>
+                <span class="empty-page page-mid"></span>
+                <span class="empty-page page-front">
+                  <span class="empty-page-lines"><i></i><i></i><i></i><i></i></span>
+                  <span class="empty-page-badge">PDF</span>
+                </span>
+                <span class="empty-glow"></span>
+              </div>
+              <span class="eyebrow">Private by design · Local first</span>
+              <h1>Your documents, beautifully simple.</h1>
+              <p>Read, edit, convert and annotate PDFs in one calm workspace. Nothing leaves your device.</p>
+              <button class="btn btn-primary btn-large" id="emptyOpenBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg>
+                <span>Choose a PDF</span>
+              </button>
+              <span class="empty-hint">or drop a file anywhere in this window</span>
+              <div class="feature-chips">
+                <span><svg class="icon"><use href="#i-highlighter"></use></svg> Annotate</span>
+                <span><svg class="icon"><use href="#i-edit-text"></use></svg> Edit text</span>
+                <span><svg class="icon"><use href="#i-images"></use></svg> Convert</span>
+                <span><svg class="icon"><use href="#i-layers"></use></svg> Organize</span>
+                <span><svg class="icon"><use href="#i-lock"></use></svg> Offline</span>
+              </div>
+            </div>
+          </div>
+          <div class="pages" id="pages" data-tool="select" hidden></div>
+          <button class="back-to-top" id="backToTopBtn" type="button" title="Back to top" aria-label="Back to top" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+          </button>
+        </section>
+
+        <footer class="statusbar">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+          <span class="status-sep">·</span>
+          <span id="fileSizeLabel">No file</span>
+          <span class="status-spacer"></span>
+          <span class="unsaved-badge" id="unsavedBadge" hidden>Unsaved changes</span>
+          <span id="renderStatus">Local workspace</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-overlay-card">
+      <span class="drop-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+      <strong>Drop your PDF</strong>
+      <span>Release to open it in Docify</span>
+    </div>
+  </div>
+
+  <dialog class="glass-dialog text-dialog" id="textDialog">
+    <form id="textForm">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">Annotate</span>
+          <h2>Add text</h2>
+        </div>
+        <button class="icon-btn subtle" id="textCancelBtn" type="button" aria-label="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <label class="field">
+        <span>Text</span>
+        <textarea id="textInput" rows="3" placeholder="Type something…" spellcheck="true"></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Font</span>
+          <button class="font-select-btn" id="textFontBtn" type="button">
+            <span id="textFontLabel">Helvetica</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </label>
+        <label class="field">
+          <span>Font size</span>
+          <input id="textSizeInput" type="number" min="8" max="96" value="16">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field color-field">
+          <span>Text color</span>
+          <input id="textColorInput" type="color" value="#0A84FF">
+        </label>
+        <label class="field color-field">
+          <span>Stroke color</span>
+          <input id="textStrokeColor" type="color" value="#111111">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field range-field">
+          <span>Opacity <output id="textOpacityValue">100%</output></span>
+          <input id="textOpacity" type="range" min="0" max="100" value="100">
+        </label>
+        <label class="field">
+          <span>Stroke width</span>
+          <input id="textStrokeWidth" type="number" min="0" max="16" step="0.5" value="0">
+        </label>
+      </div>
+      <footer class="dialog-actions">
+        <button class="btn" id="textCancelBtn2" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+          <span>Add to page</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="glass-dialog settings-dialog" id="settingsDialog">
+    <form method="dialog">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">Docify</span>
+          <h2>Settings</h2>
+        </div>
+        <button class="icon-btn subtle" value="close" type="submit" aria-label="Close settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+
+      <section class="settings-section">
+        <div class="section-title">
+          <h3>Appearance</h3>
+          <p>Choose the interface that feels right for your workspace.</p>
+        </div>
+        <div class="theme-cards" id="themeCards">
+          <button class="theme-card" type="button" data-theme-choice="light">
+            <span class="theme-preview preview-light">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-sun"></use></svg> Light</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="dark">
+            <span class="theme-preview preview-dark">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-moon"></use></svg> Dark</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="system">
+            <span class="theme-preview preview-system">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-monitor"></use></svg> System</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="midnight">
+            <span class="theme-preview preview-midnight">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-sparkles"></use></svg> Midnight</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="aurora">
+            <span class="theme-preview preview-aurora">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-sparkles"></use></svg> Aurora</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="theme-card" type="button" data-theme-choice="sand">
+            <span class="theme-preview preview-sand">
+              <span class="preview-sidebar"></span>
+              <span class="preview-page"></span>
+              <span class="preview-toolbar"></span>
+            </span>
+            <span class="theme-card-label"><svg class="icon"><use href="#i-sun"></use></svg> Sand</span>
+            <span class="theme-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+        </div>
+
+        <div class="setting-subsection">
+          <span class="setting-subtitle">Accent color</span>
+          <div class="accent-swatches" id="accentSwatches" aria-label="Accent color">
+            <button class="accent-swatch active" type="button" data-accent="blue" style="--accent-choice:#5B8CFF" aria-label="Blue"></button>
+            <button class="accent-swatch" type="button" data-accent="violet" style="--accent-choice:#9B6BFF" aria-label="Violet"></button>
+            <button class="accent-swatch" type="button" data-accent="teal" style="--accent-choice:#20C7B7" aria-label="Teal"></button>
+            <button class="accent-swatch" type="button" data-accent="pink" style="--accent-choice:#FF5C9A" aria-label="Pink"></button>
+            <button class="accent-swatch" type="button" data-accent="orange" style="--accent-choice:#FF9F43" aria-label="Orange"></button>
+            <button class="accent-swatch" type="button" data-accent="green" style="--accent-choice:#32D74B" aria-label="Green"></button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Reduce transparency</strong>
+            <small>Turn off the glass blur for a more solid interface.</small>
+          </span>
+          <input id="reduceTransparency" type="checkbox">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section class="settings-section shortcuts-section">
+        <div class="section-title">
+          <h3>Shortcuts</h3>
+          <p>A few keys to move faster.</p>
+        </div>
+        <div class="shortcut-grid">
+          <span><kbd>⌘</kbd><kbd>O</kbd> Open</span>
+          <span><kbd>⌘</kbd><kbd>S</kbd> Save</span>
+          <span><kbd>⌘</kbd><kbd>Z</kbd> Undo</span>
+          <span><kbd>⌘</kbd><kbd>E</kbd> Edit PDF</span>
+          <span><kbd>V</kbd> Select</span>
+          <span><kbd>X</kbd> Edit text</span>
+          <span><kbd>H</kbd> Highlight</span>
+          <span><kbd>P</kbd> Draw</span>
+          <span><kbd>T</kbd> Text</span>
+          <span><kbd>R</kbd> Shape</span>
+          <span><kbd>C</kbd> Content fill</span>
+          <span><kbd>E</kbd> Erase</span>
+        </div>
+      </section>
+
+      <section class="settings-section about-section">
+        <div class="about-mark">
+          <span class="logo-mark small" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <defs>
+                <linearGradient id="settingsLogoGradient" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#72D4FF"/>
+                  <stop offset=".48" stop-color="#5B8CFF"/>
+                  <stop offset="1" stop-color="#9B6BFF"/>
+                </linearGradient>
+              </defs>
+              <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="url(#settingsLogoGradient)"/>
+              <path d="M11 8.5h6.7l4.3 4.4v10.2a1.9 1.9 0 0 1-1.9 1.9H11a1.9 1.9 0 0 1-1.9-1.9V10.4A1.9 1.9 0 0 1 11 8.5Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.35"/>
+              <path d="M17.4 8.5v4.7h4.6" fill="none" stroke="#fff" stroke-width="1.35"/>
+            </svg>
+          </span>
+          <span><strong>Docify</strong><small>Version 1.0 · Local-first PDF studio</small></span>
+        </div>
+        <span class="local-badge"><svg class="icon"><use href="#i-lock"></use></svg> Files stay on your device</span>
+      </section>
+
+      <footer class="dialog-actions">
+        <button class="btn btn-primary" value="close" type="submit">Done</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="glass-dialog edit-text-dialog" id="editTextDialog">
+    <form id="editTextForm">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">PDF text</span>
+          <h2>Edit text</h2>
+        </div>
+        <button class="icon-btn subtle" id="editTextCancelBtn" type="button" aria-label="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="original-text-box">
+        <span>Original text</span>
+        <p id="editOriginalText"></p>
+      </div>
+
+      <label class="field">
+        <span>Replacement text</span>
+        <textarea id="editTextInput" rows="3" spellcheck="true"></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Font</span>
+          <button class="font-select-btn" id="editFontBtn" type="button">
+            <span id="editFontLabel">Helvetica</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </label>
+        <label class="field">
+          <span>Font size</span>
+          <input id="editFontSize" type="number" min="4" max="144" step="0.5" value="12">
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Background</span>
+          <select id="editBackgroundMode">
+            <option value="color">Color</option>
+            <option value="contentAware">Content-aware fill</option>
+          </select>
+        </label>
+        <label class="field color-field" id="editBackgroundColorField">
+          <span>Background color</span>
+          <input id="editBackgroundColor" type="color" value="#FFFFFF">
+        </label>
+      </div>
+
+      <p class="dialog-hint hidden" id="contentAwareHint">Docify reconstructs the background from surrounding pixels. Leave the replacement text empty to simply remove the text.</p>
+
+      <div class="field-row">
+        <label class="field color-field">
+          <span>Text color</span>
+          <input id="editTextColor" type="color" value="#111111">
+        </label>
+        <label class="field color-field">
+          <span>Stroke color</span>
+          <input id="editStrokeColor" type="color" value="#111111">
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field range-field">
+          <span>Opacity <output id="editOpacityValue">100%</output></span>
+          <input id="editOpacity" type="range" min="0" max="100" value="100">
+        </label>
+        <label class="field">
+          <span>Stroke width</span>
+          <input id="editStrokeWidth" type="number" min="0" max="16" step="0.5" value="0">
+        </label>
+      </div>
+
+      <p class="dialog-hint">Docify covers the original text and places your replacement on top. Use the eraser to remove an edit.</p>
+
+      <footer class="dialog-actions">
+        <button class="btn" id="editTextCancelBtn2" type="button">Cancel</button>
+        <button class="btn btn-primary" id="editApplyBtn" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+          <span>Apply edit</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="glass-dialog font-dialog" id="fontDialog">
+    <div class="font-shell">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">Typography</span>
+          <h2>Fonts</h2>
+        </div>
+        <button class="icon-btn subtle" id="fontCloseBtn" type="button" aria-label="Close fonts">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="font-search-row">
+        <div class="font-search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="fontSearch" type="search" placeholder="Search fonts" aria-label="Search fonts" autocomplete="off">
+        </div>
+        <button class="btn" id="fontLoadBtn" type="button">Load installed fonts</button>
+      </div>
+
+      <div class="font-dialog-meta">
+        <span id="fontListCount">Showing built-in fonts.</span>
+        <span id="fontPermissionNote"></span>
+      </div>
+
+      <div class="font-list" id="fontList"></div>
+      <p class="font-preview-note">Preview: The quick brown fox jumps over the lazy dog.</p>
+
+      <footer class="dialog-actions">
+        <button class="btn" id="fontCancelBtn" type="button">Cancel</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="glass-dialog convert-dialog" id="convertDialog">
+    <div class="convert-shell">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">Local tools</span>
+          <h2>Convert</h2>
+        </div>
+        <button class="icon-btn subtle" id="convertCloseBtn" type="button" aria-label="Close converter">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="segmented convert-tabs" role="tablist" aria-label="Conversion type">
+        <button class="segment active" type="button" role="tab" aria-selected="true" data-convert-tab="imagePdf">Image → PDF</button>
+        <button class="segment" type="button" role="tab" aria-selected="false" data-convert-tab="pdfImage">PDF → Image</button>
+      </div>
+
+      <section class="convert-pane" id="imageToPdfPane">
+        <div class="convert-drop" id="imageDropZone">
+          <span class="convert-drop-icon"><svg class="icon"><use href="#i-images"></use></svg></span>
+          <strong>Drop images here</strong>
+          <span>PNG, JPG, WEBP or GIF · multiple files supported</span>
+          <button class="btn" id="chooseImagesBtn" type="button">Choose images</button>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+        </div>
+
+        <div class="convert-file-list" id="imageFileList"></div>
+
+        <div class="convert-options">
+          <label class="field">
+            <span>Page size</span>
+            <select id="imagePageSize">
+              <option value="a4">A4</option>
+              <option value="letter">Letter</option>
+              <option value="match">Match image</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Margin</span>
+            <select id="imageMargin">
+              <option value="24">24 pt</option>
+              <option value="0">None</option>
+              <option value="48">48 pt</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="convert-actions">
+          <span class="convert-hint" id="imageConvertHint">Add images to begin.</span>
+          <button class="btn btn-primary" id="convertImagesBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-file-plus"></use></svg>
+            <span>Create PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="convert-pane hidden" id="pdfToImagePane">
+        <div class="convert-empty" id="pdfToImageUnavailable">Open a PDF in Docify to export its pages as images.</div>
+
+        <div id="pdfToImageControls">
+          <div class="convert-options">
+            <label class="field">
+              <span>Format</span>
+              <select id="pdfImageFormat">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Resolution</span>
+              <select id="pdfImageScale">
+                <option value="1.5">Screen · 1.5×</option>
+                <option value="2" selected>Print · 2×</option>
+                <option value="3">High · 3×</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Pages</span>
+              <input id="pdfImageRange" type="text" placeholder="All, e.g. 1-3,5">
+            </label>
+          </div>
+
+          <div class="convert-summary" id="pdfImageSummary">No PDF open.</div>
+
+          <div class="convert-actions">
+            <span class="convert-hint" id="pdfImageStatus">PNG images at 2× resolution.</span>
+            <button class="btn" id="exportCurrentImageBtn" type="button" disabled>Current page</button>
+            <button class="btn btn-primary" id="exportImagesBtn" type="button" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-zip"></use></svg>
+              <span>Export images</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="glass-dialog confirm-dialog" id="confirmDialog">
+    <form method="dialog">
+      <header class="dialog-head">
+        <div>
+          <span class="eyebrow">Unsaved work</span>
+          <h2 id="confirmTitle">Discard changes?</h2>
+        </div>
+        <button class="icon-btn subtle" value="cancel" type="submit" aria-label="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <p class="confirm-copy" id="confirmMessage">You have unsaved changes. They will be lost if you continue.</p>
+      <footer class="dialog-actions">
+        <button class="btn" value="cancel" type="submit">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn" value="confirm" type="submit">Discard</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="onboarding intro-onboarding" id="onboarding" role="dialog" aria-modal="true" aria-label="Welcome to Docify">
+    <div class="intro-ambient" aria-hidden="true">
+      <span class="intro-orb orb-1"></span>
+      <span class="intro-orb orb-2"></span>
+      <span class="intro-orb orb-3"></span>
+      <span class="intro-orb orb-4"></span>
+    </div>
+
+    <div class="intro-stage" aria-hidden="true">
+      <div class="intro-scene active" data-tour-scene="0">
+        <div class="intro-story">
+          <span class="intro-halo halo-a"></span>
+          <span class="intro-ring ring-a"></span>
+          <span class="intro-ring ring-b"></span>
+
+          <div class="intro-photo intro-photo-a"><span class="intro-photo-sun"></span><span class="intro-photo-hill"></span></div>
+          <div class="intro-photo intro-photo-b"><span class="intro-photo-sun"></span><span class="intro-photo-hill"></span></div>
+          <div class="intro-photo intro-photo-c"><span class="intro-photo-sun"></span><span class="intro-photo-hill"></span></div>
+
+          <div class="intro-doc intro-doc-main">
+            <span class="intro-fold"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-doc-line short"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-doc-line tiny"></span>
+            <span class="intro-doc-shine"></span>
+          </div>
+
+          <span class="intro-spark intro-spark-a"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <span class="intro-spark intro-spark-b"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <span class="intro-confetti confetti-1"></span>
+          <span class="intro-confetti confetti-2"></span>
+          <span class="intro-confetti confetti-3"></span>
+          <span class="intro-confetti confetti-4"></span>
+          <span class="intro-confetti confetti-5"></span>
+          <span class="intro-confetti confetti-6"></span>
+        </div>
+        <div class="intro-caption"><span>Images in. PDF out.</span></div>
+      </div>
+
+      <div class="intro-scene" data-tour-scene="1">
+        <div class="intro-story">
+          <span class="intro-halo halo-b"></span>
+          <span class="intro-ring ring-a"></span>
+
+          <div class="intro-doc intro-doc-edit">
+            <span class="intro-fold"></span>
+            <span class="intro-doc-line heading"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-doc-line short"></span>
+            <span class="intro-doc-line edit-target"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-selection"></span>
+            <span class="intro-caret"></span>
+            <span class="intro-doc-shine"></span>
+          </div>
+
+          <span class="intro-color-chip chip-a"></span>
+          <span class="intro-color-chip chip-b"></span>
+          <span class="intro-color-chip chip-c"></span>
+          <span class="intro-pen"><svg class="icon"><use href="#i-pen"></use></svg></span>
+          <span class="intro-spark intro-spark-a"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <span class="intro-spark intro-spark-c"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+        </div>
+        <div class="intro-caption"><span>Edit any word.</span></div>
+      </div>
+
+      <div class="intro-scene" data-tour-scene="2">
+        <div class="intro-story">
+          <span class="intro-halo halo-c"></span>
+          <span class="intro-ring ring-a"></span>
+
+          <div class="intro-doc intro-doc-export">
+            <span class="intro-fold"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-doc-line short"></span>
+            <span class="intro-doc-line"></span>
+            <span class="intro-doc-shine"></span>
+          </div>
+
+          <div class="intro-tile tile-a"><span></span></div>
+          <div class="intro-tile tile-b"><span></span></div>
+          <div class="intro-tile tile-c"><span></span></div>
+
+          <span class="intro-plane"><svg class="icon"><use href="#i-send"></use></svg></span>
+          <span class="intro-spark intro-spark-a"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+          <span class="intro-spark intro-spark-d"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+        </div>
+        <div class="intro-caption"><span>Every page, ready to share.</span></div>
+      </div>
+    </div>
+
+    <span class="intro-progress" aria-hidden="true"><i></i></span>
+
+    <button class="intro-start-btn" id="onboardingStart" type="button" disabled>
+      <span>Start Your Work</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+    </button>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/fontkit.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

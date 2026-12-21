@@ -1,0 +1,15 @@
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# Local tooling / generated output
+node_modules/
+dist/
+build/
+installer-output/
+*.spec
+__pycache__/
+*.pyc
+*.tmp
